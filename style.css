@@ -1,0 +1,828 @@
+/* ==========================================================================
+   Happy New Year 2027 — Minimal Romantic UI for Sanju
+   Palette: Deep Midnight Navy / Obsidian + Metallic Gold (#FFD700) + Ivory
+   ========================================================================== */
+
+:root {
+  --bg-obsidian: #04060c;
+  --bg-midnight: #080f1f;
+  --bg-navy: #0f1b33;
+
+  --gold-primary: #ffd700;
+  --gold-light: #fff3b8;
+  --gold-champagne: #f5d67f;
+  --gold-rich: #d9a520;
+
+  --white: #ffffff;
+  --white-soft: rgba(255, 255, 255, 0.9);
+  --white-muted: rgba(255, 255, 255, 0.56);
+
+  --gold-glow: rgba(255, 215, 0, 0.34);
+  --gold-glow-strong: rgba(255, 215, 0, 0.65);
+
+  --glass-bg: rgba(10, 17, 34, 0.58);
+  --glass-border: rgba(255, 215, 0, 0.28);
+
+  /* Elegant display serif + crisp Devanagari font stack for Windows, Android & iOS */
+  --font-display: "Palatino Linotype", "Book Antiqua", "Bodoni MT", Georgia, serif;
+  --font-hindi: "Kohinoor Devanagari", "Noto Sans Devanagari", "Nirmala UI", "Mangal", system-ui, sans-serif;
+  --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  color-scheme: dark;
+  background-color: var(--bg-obsidian);
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow-x: hidden;
+  font-family: var(--font-sans);
+  color: var(--white);
+  background: linear-gradient(180deg, var(--bg-obsidian) 0%, var(--bg-midnight) 50%, var(--bg-obsidian) 100%);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--gold-primary);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Canvas, Sky Aura & Floating Party Pop-ups
+   ========================================================================== */
+
+.celebration-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.sky-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.aura {
+  position: absolute;
+  inset: 0;
+}
+
+/* Soft, romantic couple background photo (image.png) */
+.bg-photo {
+  position: absolute;
+  top: -10%;
+  right: -14px;
+  bottom: -14px;
+  left: -14px;
+  background-image: url("image.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center 46%;
+  opacity: 0.28;
+  filter: blur(2.2px) saturate(0.84) brightness(0.76) contrast(1.04);
+  transform: scale(1.04);
+  transform-origin: center 42%;
+  transition: opacity 1.15s var(--ease-luxury), filter 1.15s var(--ease-luxury);
+  will-change: transform, opacity, filter;
+}
+
+body.is-celebrating .bg-photo {
+  opacity: 0.44;
+  filter: blur(0.6px) saturate(0.94) brightness(0.84) contrast(1.05);
+  animation: gentleKenBurns 26s ease-in-out infinite alternate;
+}
+
+@keyframes gentleKenBurns {
+  0% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1.09);
+  }
+}
+
+.aura--center {
+  background:
+    linear-gradient(180deg, rgba(4, 6, 12, 0.54) 0%, rgba(7, 12, 26, 0.42) 45%, rgba(4, 6, 12, 0.72) 100%),
+    radial-gradient(ellipse 74% 52% at 50% 42%, rgba(255, 215, 0, 0.14) 0%, rgba(255, 215, 0, 0.04) 48%, transparent 74%);
+}
+
+.aura--horizon {
+  background: radial-gradient(ellipse 88% 36% at 50% 100%, rgba(217, 165, 32, 0.14) 0%, rgba(8, 15, 31, 0.36) 48%, transparent 80%);
+}
+
+.aura--vignette {
+  background: radial-gradient(circle at 50% 44%, transparent 38%, rgba(2, 3, 8, 0.82) 100%);
+}
+
+.celebration-flash {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(circle at 50% 44%, rgba(255, 236, 153, 0.42) 0%, rgba(255, 215, 0, 0.18) 38%, transparent 72%);
+}
+
+.celebration-flash.is-active {
+  animation: goldenFlash 1.6s var(--ease-luxury) forwards;
+}
+
+@keyframes goldenFlash {
+  0% { opacity: 0; }
+  18% { opacity: 1; }
+  58% { opacity: 0.38; }
+  100% { opacity: 0; }
+}
+
+/* Floating Party Pop-up Chips */
+.popup-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.party-popup {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.46rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(11, 18, 36, 0.86);
+  border: 1px solid rgba(255, 215, 0, 0.52);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.52), 0 0 20px rgba(255, 215, 0, 0.24);
+  color: var(--gold-light);
+  font-size: clamp(0.74rem, 1.8vw, 0.88rem);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  transform: translate(-50%, -50%) scale(0);
+  animation: partyPopFloat var(--pop-duration, 3.2s) var(--ease-pop) forwards;
+}
+
+@keyframes partyPopFloat {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.25) rotate(var(--pop-tilt, 0deg));
+  }
+  15% {
+    opacity: 1;
+    transform: translate(-50%, -62%) scale(1.06) rotate(var(--pop-tilt, 0deg));
+  }
+  26% {
+    opacity: 1;
+    transform: translate(-50%, -66%) scale(1) rotate(var(--pop-tilt, 0deg));
+  }
+  76% {
+    opacity: 0.94;
+    transform: translate(-50%, -106%) scale(1) rotate(calc(var(--pop-tilt, 0deg) * -0.5));
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -148%) scale(0.86) rotate(0deg);
+  }
+}
+
+/* Art Deco Golden Corner Frames */
+.frame-ornaments {
+  position: fixed;
+  inset: 14px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.corner {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-color: rgba(255, 215, 0, 0.3);
+  border-style: solid;
+}
+
+.corner--tl { top: 0; left: 0; border-width: 1.5px 0 0 1.5px; }
+.corner--tr { top: 0; right: 0; border-width: 1.5px 1.5px 0 0; }
+.corner--bl { bottom: 0; left: 0; border-width: 0 0 1.5px 1.5px; }
+.corner--br { bottom: 0; right: 0; border-width: 0 1.5px 1.5px 0; }
+
+/* ==========================================================================
+   Shared Screen & Ornament Styles
+   ========================================================================== */
+
+.screen {
+  position: relative;
+  z-index: 3;
+  min-height: 100vh;
+  min-height: 100svh;
+  width: 100%;
+  transition: opacity 0.55s var(--ease-luxury), transform 0.65s var(--ease-luxury);
+}
+
+.screen[hidden] {
+  display: none !important;
+}
+
+.eyebrow-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-bottom: 0.55rem;
+}
+
+.eyebrow {
+  font-size: clamp(0.68rem, 1.5vw, 0.82rem);
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-indent: 0.34em;
+  color: var(--gold-champagne);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ornament-line {
+  width: clamp(20px, 6vw, 48px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.72), transparent);
+}
+
+.ornament-diamond {
+  width: 4.5px;
+  height: 4.5px;
+  transform: rotate(45deg);
+  background: var(--gold-primary);
+  box-shadow: 0 0 8px var(--gold-glow-strong);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   SCREEN 1: Romantic Invitation Screen
+   ========================================================================== */
+
+.screen--intro {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  opacity: 0;
+  transform: scale(0.97);
+}
+
+.screen--intro.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.screen--intro.is-leaving {
+  opacity: 0;
+  transform: scale(1.06);
+  pointer-events: none;
+}
+
+.intro-card {
+  width: 100%;
+  max-width: 480px;
+  padding: clamp(2.2rem, 6vw, 3.2rem) clamp(1.4rem, 5vw, 2.6rem);
+  border-radius: 28px;
+  background: linear-gradient(165deg, rgba(10, 17, 34, 0.58) 0%, rgba(5, 8, 17, 0.7) 100%);
+  border: 1px solid rgba(255, 215, 0, 0.34);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    0 30px 85px rgba(0, 0, 0, 0.7),
+    0 0 55px rgba(255, 215, 0, 0.12),
+    inset 0 1px 0 rgba(255, 245, 200, 0.18);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: fadeUp 0.9s var(--ease-luxury) both;
+}
+
+.intro-crest {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 1.2rem;
+}
+
+.intro-crest__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 215, 0, 0.55);
+  box-shadow: 0 0 24px rgba(255, 215, 0, 0.22);
+  animation: ringPulse 2.8s ease-in-out infinite;
+}
+
+.intro-crest__heart {
+  font-size: 1.5rem;
+  animation: gentleBeat 2s ease-in-out infinite;
+}
+
+@keyframes ringPulse {
+  0%, 100% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.13); opacity: 1; }
+}
+
+@keyframes gentleBeat {
+  0%, 100% { transform: scale(1); }
+  18% { transform: scale(1.18); }
+  36% { transform: scale(1); }
+  54% { transform: scale(1.1); }
+}
+
+.intro-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2.8vw, 1.45rem);
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-indent: 0.26em;
+  color: var(--white-soft);
+  margin-top: 0.2rem;
+}
+
+.intro-year {
+  font-family: var(--font-display);
+  font-size: clamp(4.2rem, 16vw, 6.8rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: 0.05em;
+  margin: 0.25rem 0 1.85rem;
+  background: linear-gradient(115deg, #b88918 0%, #ffd700 26%, #fff6c4 48%, #ffd700 72%, #c8961c 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 24px rgba(255, 215, 0, 0.38));
+  animation: goldShimmer 6s ease-in-out infinite;
+}
+
+.btn-open {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.98rem 2.2rem;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #161003;
+  background: linear-gradient(135deg, #ffe775 0%, #ffd700 48%, #d4a017 100%);
+  overflow: hidden;
+  box-shadow:
+    0 12px 34px rgba(255, 215, 0, 0.32),
+    0 0 24px rgba(255, 215, 0, 0.22),
+    0 0 0 1px rgba(255, 250, 210, 0.65) inset;
+  transition: transform 0.3s var(--ease-luxury), box-shadow 0.3s var(--ease-luxury);
+  animation: openGlow 2.8s ease-in-out infinite;
+}
+
+.btn-open__glow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 22%, rgba(255, 255, 255, 0.55) 50%, transparent 78%);
+  transform: translateX(-120%);
+  transition: transform 0.75s var(--ease-luxury);
+  pointer-events: none;
+}
+
+.btn-open:hover {
+  transform: translateY(-2px);
+}
+
+.btn-open:hover .btn-open__glow {
+  transform: translateX(120%);
+}
+
+.btn-open:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+@keyframes openGlow {
+  0%, 100% {
+    box-shadow: 0 12px 34px rgba(255, 215, 0, 0.3), 0 0 18px rgba(255, 215, 0, 0.16), 0 0 0 1px rgba(255, 248, 200, 0.6) inset;
+  }
+  50% {
+    box-shadow: 0 14px 44px rgba(255, 215, 0, 0.5), 0 0 34px rgba(255, 215, 0, 0.36), 0 0 0 1px rgba(255, 250, 215, 0.85) inset;
+  }
+}
+
+.intro-hint {
+  margin-top: 1rem;
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* ==========================================================================
+   SCREEN 2: Minimal Celebration + Shayari Screen
+   ========================================================================== */
+
+.screen--celebration {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(1rem, 3vw, 1.8rem) clamp(1rem, 4vw, 2.2rem);
+  opacity: 0;
+  transform: translateY(16px) scale(0.98);
+}
+
+.screen--celebration.is-active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Center Hero */
+.hero {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.6rem, 2.5vh, 1.8rem) 0;
+}
+
+.hero__content {
+  width: 100%;
+  max-width: 650px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Compact 2027 Centerpiece */
+.year-stage {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: clamp(1rem, 3vh, 1.75rem);
+  padding: 0.2rem 1.2rem;
+}
+
+.screen--celebration.is-active .year-stage {
+  animation: yearPopReveal 0.85s var(--ease-pop) 0.1s both;
+}
+
+@keyframes yearPopReveal {
+  0% { opacity: 0; transform: scale(0.75) translateY(14px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.year-halo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(190px, 38vw, 310px);
+  height: clamp(190px, 38vw, 310px);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.65;
+}
+
+.halo-svg {
+  width: 100%;
+  height: 100%;
+  animation: slowRotate 46s linear infinite;
+}
+
+.hero__year {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-size: clamp(3.8rem, 13vw, 6.8rem);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: 0.05em;
+  user-select: none;
+  background: linear-gradient(115deg, #b88918 0%, #ffd700 22%, #fff6c4 45%, #ffdf4a 60%, #c8961c 80%, #ffd700 100%);
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 26px rgba(255, 215, 0, 0.42)) drop-shadow(0 10px 28px rgba(0, 0, 0, 0.68));
+  animation: goldShimmer 6.5s ease-in-out infinite;
+  transition: transform 0.35s var(--ease-luxury);
+}
+
+.hero__year:hover {
+  transform: scale(1.04);
+}
+
+.hero__year.is-glowing {
+  animation: goldShimmer 2.4s ease-in-out infinite, yearCelebratePulse 1.2s var(--ease-luxury);
+}
+
+@keyframes yearCelebratePulse {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.09); filter: drop-shadow(0 0 54px rgba(255, 232, 128, 0.92)); }
+  100% { transform: scale(1); }
+}
+
+/* ==========================================================================
+   Luxury Shayari Card (Star of the Screen!)
+   ========================================================================== */
+
+.shayari-card {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  padding: clamp(1.7rem, 5vw, 2.75rem) clamp(1.35rem, 5vw, 2.6rem);
+  border-radius: 26px;
+  background: linear-gradient(160deg, rgba(10, 17, 34, 0.56) 0%, rgba(5, 9, 19, 0.7) 100%);
+  border: 1px solid rgba(255, 215, 0, 0.38);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    0 28px 80px rgba(0, 0, 0, 0.65),
+    0 0 48px rgba(255, 215, 0, 0.14),
+    inset 0 1px 0 rgba(255, 245, 200, 0.22);
+}
+
+.screen--celebration.is-active .shayari-card {
+  animation: cardFloatIn 0.9s var(--ease-luxury) 0.24s both;
+}
+
+@keyframes cardFloatIn {
+  from { opacity: 0; transform: translateY(22px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.shayari-card__quote {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 2.6rem);
+  line-height: 0.9;
+  color: rgba(255, 215, 0, 0.52);
+  margin-bottom: 0.5rem;
+}
+
+.shayari-lines {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.6rem, 2vw, 0.9rem);
+}
+
+.shayari-line {
+  font-family: var(--font-hindi);
+  font-size: clamp(1.06rem, 3.1vw, 1.38rem);
+  font-weight: 500;
+  line-height: 1.85;
+  letter-spacing: 0.01em;
+  color: var(--white-soft);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.screen--celebration.is-active .shayari-line:nth-child(1) {
+  animation: shayariReveal 0.85s var(--ease-luxury) 0.55s forwards;
+}
+.screen--celebration.is-active .shayari-line:nth-child(2) {
+  animation: shayariReveal 0.85s var(--ease-luxury) 1.05s forwards;
+}
+.screen--celebration.is-active .shayari-line:nth-child(3) {
+  animation: shayariReveal 0.85s var(--ease-luxury) 1.55s forwards;
+}
+.screen--celebration.is-active .shayari-line:nth-child(4) {
+  animation: shayariReveal 0.85s var(--ease-luxury) 2.05s forwards;
+}
+
+@keyframes shayariReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.highlight-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.08em;
+  color: var(--gold-primary);
+  text-shadow: 0 0 16px rgba(255, 215, 0, 0.5);
+  letter-spacing: 0.03em;
+}
+
+.heart-beat {
+  display: inline-block;
+  animation: gentleBeat 2.2s ease-in-out infinite;
+}
+
+.shayari-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  margin: clamp(1.1rem, 3vw, 1.55rem) auto clamp(0.75rem, 2vw, 1rem);
+  max-width: 190px;
+}
+
+.shayari-divider span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.6), transparent);
+}
+
+.shayari-divider i {
+  font-style: normal;
+  font-size: 0.78rem;
+  color: var(--gold-primary);
+  text-shadow: 0 0 10px var(--gold-glow-strong);
+}
+
+.signature {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1rem, 2.6vw, 1.18rem);
+  font-weight: 500;
+  color: var(--gold-light);
+  letter-spacing: 0.05em;
+  text-shadow: 0 0 14px rgba(255, 215, 0, 0.3);
+  opacity: 0;
+}
+
+.screen--celebration.is-active .signature {
+  animation: shayariReveal 0.85s var(--ease-luxury) 2.55s forwards;
+}
+
+/* Footer */
+.footer {
+  width: 100%;
+  text-align: center;
+  padding-top: 0.6rem;
+}
+
+.footer__text {
+  font-size: 0.76rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.48);
+}
+
+/* ==========================================================================
+   Keyframes
+   ========================================================================== */
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes goldShimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes slowRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ==========================================================================
+   Mobile Responsive Polishing
+   ========================================================================== */
+
+@media (max-width: 600px) {
+  .bg-photo {
+    top: -16%;
+    background-position: center 42%;
+  }
+
+  .frame-ornaments {
+    inset: 10px;
+  }
+
+  .corner {
+    width: 20px;
+    height: 20px;
+  }
+
+  .screen--intro {
+    padding: 1.1rem;
+  }
+
+  .intro-card {
+    border-radius: 22px;
+    padding: 2.1rem 1.25rem;
+  }
+
+  .btn-open {
+    width: 100%;
+    padding: 0.96rem 1.4rem;
+  }
+
+  .screen--celebration {
+    padding: 0.95rem 0.95rem 1.25rem;
+  }
+
+  .shayari-card {
+    border-radius: 22px;
+    padding: 1.55rem 1.15rem 1.6rem;
+  }
+
+  .shayari-line {
+    font-size: clamp(1rem, 4.35vw, 1.18rem);
+    line-height: 1.88;
+  }
+
+  .footer__text {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+  }
+}
+
+@media (max-height: 680px) and (max-width: 600px) {
+  .hero__year {
+    font-size: 3.35rem;
+  }
+
+  .year-stage {
+    margin-bottom: 0.75rem;
+  }
+
+  .shayari-card {
+    padding: 1.25rem 1rem 1.3rem;
+  }
+
+  .shayari-card__quote {
+    margin-bottom: 0.25rem;
+  }
+
+  .shayari-lines {
+    gap: 0.35rem;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .shayari-line,
+  .signature {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .bg-photo,
+  .halo-svg,
+  .hero__year,
+  .intro-year,
+  .intro-crest__ring,
+  .intro-crest__heart,
+  .heart-beat,
+  .btn-open {
+    animation: none !important;
+  }
+}
